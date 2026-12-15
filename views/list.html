@@ -338,7 +338,7 @@
       }
 
       function buildUrl(dir, cursorParam) {
-        const limit = parseInt(pageSizeSel.value, 10) || 200;
+        const limit = Math.min(parseInt(pageSizeSel.value, 10) || 20, 20);
         const url = new URL("/api/requests", window.location.origin);
 
         url.searchParams.set("limit", String(limit));
